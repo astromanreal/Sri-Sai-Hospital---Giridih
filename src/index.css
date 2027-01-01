@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-clinical-50: #f0f9fa;
+  --color-clinical-100: #d9f0f3;
+  --color-clinical-600: #0f5c66;
+  --color-clinical-700: #0b4a52;
+  --color-clinical-300: #7ecad4;
+  --color-clinical-400: #4ab3bf;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  /* Optical compensation for light ink on dark surfaces */
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0f5c66;
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #4ab3bf;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth theme transition across surfaces without layout thrash */
+.theme-surface {
+  transition-property: background-color, border-color, color;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Slight dark mode styling nudge for Google Maps InfoWindow and controls container */
+.dark .gm-style .gm-style-iw-c {
+  background-color: #121c26 !important;
+  color: #edf2f7 !important;
+  border: 1px solid #243444;
+}
+
+.dark .gm-style .gm-style-iw-tc::after {
+  background: #121c26 !important;
+}
+
+.dark .gm-style .gm-style-iw-d {
+  color: #edf2f7 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
